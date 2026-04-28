@@ -1,0 +1,78 @@
+<section class="min-h-screen bg-gray-50 pb-12">
+  <div class="bg-[#22c55e] py-16 px-4 mb-10 shadow-inner">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
+      <div
+        class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-lg border border-white/30"
+      >
+        <i class="fa-solid fa-layer-group text-white text-4xl"></i>
+      </div>
+
+      <div class="text-white text-center md:text-left">
+        <nav class="flex mb-2 text-sm text-green-50/80" aria-label="Breadcrumb">
+          <ol class="inline-flex items-center space-x-2">
+            <li><a routerLink="/home" class="hover:text-white transition-colors">Home</a></li>
+            <li><span class="mx-1">/</span></li>
+            <li>
+              <a routerLink="/categories" class="hover:text-white transition-colors">Categories</a>
+            </li>
+            <li><span class="mx-1">/</span></li>
+            <li class="font-bold text-white">{{ categoryName() }}</li>
+          </ol>
+        </nav>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">{{ categoryName() }}</h1>
+        <p class="mt-2 text-green-50/90 text-lg">Choose a subcategory to browse products</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+      <button
+        routerLink="/categories"
+        class="inline-flex items-center gap-2 text-gray-600 hover:text-[#22c55e] font-semibold transition-all group cursor-pointer"
+      >
+        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+        Back to Categories
+      </button>
+      <div class="bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm">
+        <span class="text-gray-500 font-medium">Found: </span>
+        <span class="text-[#22c55e] font-bold">{{ subcategories().length }} Subcategories</span>
+      </div>
+    </div>
+
+    @if (subcategories().length > 0) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        @for (item of subcategories(); track item._id) {
+          <div
+            class="group bg-white border border-gray-100 rounded-[2rem] p-8 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-2xl hover:shadow-green-100 hover:-translate-y-2 cursor-pointer"
+          >
+            <div
+              class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#22c55e] transition-colors duration-300"
+            >
+              <i
+                class="fa-solid fa-folder-open text-[#22c55e] text-2xl group-hover:text-white transition-colors"
+              ></i>
+            </div>
+
+            <h3
+              class="text-xl font-bold text-gray-800 group-hover:text-[#22c55e] transition-colors leading-snug"
+            >
+              {{ item.name }}
+            </h3>
+
+            <p
+              class="mt-2 text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+            >
+              View Products <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+            </p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="flex flex-col items-center justify-center py-20 text-center">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#22c55e] mb-4"></div>
+        <p class="text-gray-500">Loading subcategories...</p>
+      </div>
+    }
+  </div>
+</section>

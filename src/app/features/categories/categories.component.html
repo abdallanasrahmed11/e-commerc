@@ -1,0 +1,160 @@
+@if (flag()) {
+  <section class="min-h-screen bg-gray-50 pb-16">
+    <div class="bg-[#22c55e] py-16 px-4 mb-10 shadow-inner">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
+        <div
+          class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-lg border border-white/30 transition-transform hover:scale-105"
+        >
+          <i class="fa-solid fa-layer-group text-white text-4xl"></i>
+        </div>
+
+        <div class="text-white text-center md:text-left">
+          <nav class="flex mb-2 text-sm text-green-50/80" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-2">
+              <li><a routerLink="/" class="hover:text-white transition-colors">Home</a></li>
+              <li><span class="mx-1">/</span></li>
+              <li class="font-bold text-white">Categories</li>
+            </ol>
+          </nav>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">All Categories</h1>
+          <p class="mt-2 text-green-50/90 text-lg">Browse our wide range of product categories</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 w-full">
+      @if (categories().length > 0) {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          @for (item of categories(); track item._id) {
+            <div
+              [routerLink]="['/subcategories', item._id, item.slug]"
+              class="group bg-white border border-gray-100 rounded-[2rem] p-6 flex flex-col items-center justify-between text-center transition-all duration-300 hover:shadow-2xl hover:shadow-green-100 hover:-translate-y-2 cursor-pointer overflow-hidden shadow-gray-200/50"
+            >
+              <div
+                class="w-full h-64 overflow-hidden bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-4 mb-6 group-hover:bg-[#22c55e]/5 transition-colors duration-300"
+              >
+                <img
+                  [src]="item.image"
+                  [alt]="item.name"
+                  class="max-w-full max-h-full rounded-2xl object-cover group-hover:scale-110 transition-all duration-500"
+                />
+              </div>
+
+              <h3
+                class="text-xl font-extrabold text-gray-800 group-hover:text-[#22c55e] transition-colors leading-snug mb-2"
+              >
+                {{ item.name }}
+              </h3>
+
+              <p class="text-sm text-gray-400 group-hover:text-gray-600 transition-colors">
+                {{ item.name }} Products
+                <i
+                  class="fa-solid fa-chevron-right ml-1 text-[10px] group-hover:translate-x-1 transition-transform"
+                ></i>
+              </p>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="flex-1 flex flex-col items-center justify-center py-20 text-center">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#22c55e] mb-4"></div>
+          <p class="text-gray-500">Loading Categories...</p>
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="min-h-screen bg-gray-50 pb-16">
+    <div class="bg-[#22c55e] py-14 px-4 mb-8 shadow-inner">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
+        <div
+          class="w-24 h-24 bg-white rounded-2xl flex items-center justify-center shadow-xl p-4 overflow-hidden"
+        >
+          @if (productList().length > 0) {
+            <img
+              [src]="productList()[0].category.image"
+              [alt]="productList()[0].category.name"
+              class="max-w-full max-h-full object-contain"
+            />
+          } @else {
+            <i class="fa-solid fa-tag text-[#22c55e] text-4xl"></i>
+          }
+        </div>
+
+        <div class="text-white text-center md:text-left">
+          <nav class="flex mb-2 text-sm text-green-50/80" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-2">
+              <li><a routerLink="/" class="hover:text-white transition-colors">Home</a></li>
+              <li><span class="mx-2">/</span></li>
+              <li><a routerLink="/brands" class="hover:text-white transition-colors">Brands</a></li>
+              <li><span class="mx-2">/</span></li>
+              <li class="font-bold text-white">
+                {{ productList().length > 0 ? productList()[0].category.name : 'Brand Details' }}
+              </li>
+            </ol>
+          </nav>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight uppercase">
+            {{ productList().length > 0 ? productList()[0].category.name : 'Loading...' }}
+          </h1>
+          <p class="mt-2 text-green-50/90 text-lg">Shop all products from this brand</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-wrap items-center gap-4 mb-8">
+        <div class="flex items-center gap-2 text-gray-600 font-medium">
+          <i class="fa-solid fa-filter text-sm"></i>
+          <span>Active Filters:</span>
+        </div>
+
+        @if (productList().length > 0) {
+          <div
+            class="flex items-center gap-2 bg-purple-100 text-purple-700 px-3 py-1.5 rounded-lg text-sm font-bold border border-purple-200"
+          >
+            <span>{{ productList()[0].brand.name }}</span>
+            <button class="hover:text-purple-900"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        }
+
+        <button class="text-sm text-gray-400 hover:text-red-500 underline transition-colors">
+          Clear all
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
+        <p class="text-gray-500 font-medium">
+          Showing <span class="text-slate-900 font-bold">{{ productList().length }}</span> products
+        </p>
+      </div>
+
+      @if (productList().length > 0) {
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-4 gap-y-12 pt-6"
+        >
+          @for (product of productList(); track product.id) {
+            <app-card [product]="product"></app-card>
+          }
+        </div>
+      } @else {
+        <div
+          class="flex flex-col items-center justify-center py-24 bg-white rounded-[3rem] border border-dashed border-gray-200 text-center"
+        >
+          <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
+            <i class="fa-solid fa-box-open text-gray-300 text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800">No products found</h3>
+          <p class="text-gray-400 mt-2">
+            This brand doesn't have any products in this category yet.
+          </p>
+          <button
+            routerLink="/home"
+            class="mt-6 px-8 py-3 bg-[#22c55e] text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-100"
+          >
+            Back to Home
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+}
